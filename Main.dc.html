@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Keytlin García – Portafolio</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.kg *{box-sizing:border-box}
+.kg button{font-family:inherit;cursor:pointer}
+.kg button:focus-visible,.kg a:focus-visible{outline:3px solid #7C6AF2;outline-offset:3px}
+.kg .navbtn{background:none;border:0;padding:12px 14px;min-height:44px;border-radius:999px;font-size:15px;font-weight:600;color:#2B2152;transition:background .2s}
+.kg .navbtn:hover{background:#E6DEFA}
+.kg .card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;animation:kgrise .7s cubic-bezier(.2,.7,.2,1) both}
+.kg .card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(59,46,150,.35)}
+.kg .card .mock{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.kg .card:hover .mock{transform:scale(1.03)}
+.kg .card .arrow{display:inline-block;transition:transform .25s}
+.kg .card:hover .arrow,.kg .go:hover .arrow{transform:translateX(5px)}
+.kg .chip{transition:background .2s,transform .2s}
+.kg .chip:hover{transform:translateY(-1px)}
+.kg p,.kg li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.kg .rise{animation:kgrise .8s cubic-bezier(.2,.7,.2,1) both}
+.kg .tile{transition:transform .25s,box-shadow .25s}
+.kg .tile:hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(59,46,150,.45)}
+@keyframes kgrise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){
+.kg .scrollrise{animation:kgrise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+}
+@media (prefers-reduced-motion: reduce){.kg *{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div class="kg" style="min-height: 100%; background: #F1ECFB; color: #2B2152; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.55">
+
+<!-- NAV -->
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(241,236,251,0.92); border-bottom: 1px solid #E0D7F5">
+<div style="max-width: 1240px; margin: 0 auto; padding: 10px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<button type="button" class="navbtn" onClick="{{ nav.inicio }}" style="font-weight: 800; font-size: 17px; letter-spacing: -0.01em">Keytlin García</button>
+<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px">
+<button type="button" class="navbtn" onClick="{{ nav.inicio }}">Inicio</button>
+<button type="button" class="navbtn" onClick="{{ nav.proyectos }}">Proyectos</button>
+<button type="button" class="navbtn" onClick="{{ nav.sobre }}">Sobre mí</button>
+<button type="button" class="navbtn" onClick="{{ nav.formacion }}">Formación académica</button>
+<button type="button" class="navbtn" onClick="{{ nav.reconocimientos }}">Reconocimientos</button>
+<button type="button" class="navbtn" onClick="{{ nav.contacto }}">Contacto</button>
+<sc-if value="{{ hasCv }}" hint-placeholder-val="{{ false }}">
+<a href="{{ cvUrl }}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; margin-left: 6px; border-radius: 999px; background: #4A3AA8; color: #fff; font-size: 15px; font-weight: 600; text-decoration: none">Descargar CV</a>
+</sc-if>
+</nav>
+</div>
+</header>
+
+<!-- ============ HOME ============ -->
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<main>
+
+<!-- HERO -->
+<section id="inicio" style="max-width: 1240px; margin: 0 auto; padding: 88px 32px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div class="rise" style="flex: 999 1 520px; min-width: 0">
+<p style="margin: 0 0 20px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Educational Product Designer &amp; Learning Experience Designer</p>
+<h1 style="margin: 0; font-size: clamp(52px, 8vw, 112px); line-height: 0.96; letter-spacing: -0.045em; font-weight: 800">Keytlin García</h1>
+<p style="margin: 28px 0 0; font-size: clamp(24px, 3vw, 36px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; max-width: 760px">Diseño productos y experiencias que transforman la manera de aprender.</p>
+<p style="margin: 20px 0 0; font-size: 17px; color: #5E5578; max-width: 640px">Tecnología educativa · Inteligencia artificial · Diseño instruccional · Innovación educativa.</p>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" class="go" onClick="{{ nav.proyectos }}" style="min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: #4A3AA8; color: #fff; font-size: 16px; font-weight: 700">Ver proyectos <span class="arrow" aria-hidden="true">→</span></button>
+<button type="button" onClick="{{ nav.contacto }}" style="min-height: 52px; padding: 0 26px; border: 1.5px solid #2B2152; border-radius: 999px; background: transparent; color: #2B2152; font-size: 16px; font-weight: 700">Contacto</button>
+</div>
+</div>
+<div class="rise" style="flex: 1 1 320px; min-width: 0; max-width: 440px; margin: 0 auto; animation-delay: .15s">
+<div style="position: relative; aspect-ratio: 4 / 5; border-radius: 32px; background: #DCD2F7; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<span aria-hidden="true" style="position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; background: #C7B9F2; left: -18%; top: -12%"></span>
+<span aria-hidden="true" style="position: absolute; width: 46%; aspect-ratio: 1; border-radius: 50%; background: #F3EFFF; right: -10%; bottom: 8%"></span>
+<img src="./assets/a0dc5416d338e30fb0aae787143c62b0.png" alt="Keytlin García" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom">
+</div>
+</div>
+</section>
+
+<!-- PRESENTACIÓN -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 40px">
+<div class="scrollrise" style="border-top: 1px solid #D3C8F0; padding-top: 40px; display: flex; flex-wrap: wrap; gap: 32px">
+<h2 style="flex: 1 1 240px; margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5578">Presentación</h2>
+<div style="flex: 3 1 480px; min-width: 0; font-size: 19px; max-width: 820px">
+<p style="margin: 0 0 18px">Soy magíster en Tecnología Educativa por el Tecnológico de Monterrey y licenciada en Educación Primaria por la Universidad Peruana Cayetano Heredia.</p>
+<p style="margin: 0 0 18px">Mi trabajo conecta la pedagogía, el diseño de productos digitales, la inteligencia artificial y la tecnología para crear soluciones educativas centradas en las personas.</p>
+<p style="margin: 0">He desarrollado proyectos que abarcan desde asistentes educativos con inteligencia artificial y plataformas de aprendizaje hasta programas formativos, materiales digitales y propuestas de innovación en contextos rurales, infantiles y universitarios.</p>
+</div>
+</div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos" style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 40px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px">
+<div>
+<p style="margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Proyectos profesionales</p>
+<h2 style="margin: 0; font-size: clamp(36px, 5vw, 64px); line-height: 1; letter-spacing: -0.035em; font-weight: 800">Colección de proyectos</h2>
+</div>
+<p style="margin: 0; font-size: 15px; color: #5E5578" aria-live="polite">Mostrando {{ shownCount }} de {{ totalCount }} proyectos</p>
+</div>
+
+<div style="margin: 0 0 28px; padding: 22px 26px; border-radius: 18px; background: #fff; border: 1px solid #E0D7F5; max-width: 860px">
+<h3 style="margin: 0 0 10px; font-size: 16px; color: #2B2152">Propiedad intelectual y confidencialidad</h3>
+<p style="margin: 0 0 10px; font-size: 15px; color: #463F63; text-align: justify">Los productos, plataformas y materiales presentados en este portafolio pertenecen a sus respectivos titulares, conforme a los acuerdos de cesión de derechos y confidencialidad suscritos.</p>
+<p style="margin: 0; font-size: 15px; color: #463F63; text-align: justify">Las evidencias compartidas tienen fines exclusivamente profesionales y buscan visibilizar mi contribución al diseño, conceptualización y desarrollo de cada proyecto. Se incluyen únicamente descripciones generales y capturas parciales, preservando la confidencialidad de los entregables originales, las metodologías propietarias y la documentación interna de cada organización.</p>
+</div>
+
+<div role="group" aria-label="Filtrar proyectos por etiqueta" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="6">
+<button type="button" class="chip" aria-pressed="{{ f.active }}" onClick="{{ f.pick }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.fg }}; font-size: 14px; font-weight: 600">{{ f.label }}</button>
+</sc-for>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px">
+<sc-for list="{{ cards }}" as="p" hint-placeholder-count="4">
+<article class="card" style="background: #fff; border-radius: 28px; padding: 14px; border: 1px solid #E0D7F5; display: flex; flex-direction: column; animation-delay: {{ p.delay }}">
+<div class="mock" style="border-radius: 20px; overflow: hidden">
+<dc-import name="Mockup" kind="{{ p.kind }}" color="{{ p.color }}" soft="{{ p.soft }}" src="{{ p.cover }}" label="{{ p.coverLabel }}" box-h="300px" hint-size="100%,300px"></dc-import>
+</div>
+<div style="padding: 22px 14px 14px; display: flex; flex-direction: column; gap: 14px; flex: 1">
+<div style="display: flex; align-items: baseline; gap: 12px">
+<span style="font-size: 14px; font-weight: 800; color: {{ p.color }}">{{ p.num }}</span>
+<h3 style="margin: 0; font-size: 28px; letter-spacing: -0.025em; line-height: 1.1; font-weight: 800">{{ p.name }}</h3>
+</div>
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: {{ p.color }}">{{ p.role }}</p>
+<p style="margin: 0; font-size: 16px; color: #463F63">{{ p.short }}</p>
+<sc-if value="{{ p.hasOwner }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #5E5578">{{ p.ownerLine }}</p>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ p.tagItems }}" as="t" hint-placeholder-count="3">
+<button type="button" class="chip" onClick="{{ t.pick }}" aria-label="{{ t.aria }}" style="min-height: 32px; padding: 0 12px; border-radius: 999px; border: 0; background: {{ p.soft }}; color: #2B2152; font-size: 12px; font-weight: 600">{{ t.label }}</button>
+</sc-for>
+</div>
+<div style="margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<button type="button" class="go" onClick="{{ p.open }}" style="min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: #4A3AA8; color: #fff; font-size: 15px; font-weight: 700">Explorar proyecto <span class="arrow" aria-hidden="true">→</span></button>
+<sc-if value="{{ p.hasLink }}" hint-placeholder-val="{{ false }}">
+<a href="{{ p.linkUrl }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; color: {{ p.color }}; text-decoration: underline; text-underline-offset: 4px">{{ p.linkLabel }} ↗</a>
+</sc-if>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+
+<div style="margin-top: 32px">
+<sc-if value="{{ filterActive }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ clearFilter }}" style="min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1.5px solid #2B2152; background: transparent; font-size: 15px; font-weight: 700; color: #2B2152">← Ver todos los proyectos</button>
+</sc-if>
+</div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="sobre" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 40px">
+<div class="scrollrise" style="background: #E6DEFA; border-radius: 36px; padding: 56px 48px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 280px; min-width: 0">
+<p style="margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #3B2E96">Sobre mí</p>
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800">Entre la pedagogía, la tecnología y las posibilidades de transformar la educación.</h2>
+</div>
+<div style="flex: 1.4 1 380px; min-width: 0; font-size: 18px; color: #2B2152; text-align: justify">
+<p style="margin: 0 0 18px; font-weight: 700">Soy educadora de profesión, diseñadora por vocación e innovadora por convicción.</p>
+<p style="margin: 0 0 18px">Mi historia comenzó en las aulas rurales del Perú, donde descubrí que los grandes desafíos educativos también pueden convertirse en oportunidades para crear, experimentar e innovar.</p>
+<p style="margin: 0 0 18px">Hoy, como magíster en Tecnología Educativa, diseño productos y experiencias que integran inteligencia artificial, pedagogía y tecnología. Desde plataformas educativas y tutores inteligentes hasta programas formativos y materiales digitales, mi trabajo consiste en transformar necesidades reales en soluciones educativas.</p>
+<p style="margin: 0 0 18px">Me interesa comprender cómo aprenden las personas, cómo interactúan con la tecnología y cómo podemos diseñar experiencias que amplíen sus oportunidades.</p>
+<p style="margin: 0">Mi propósito es construir soluciones en las que la innovación tecnológica, el aprendizaje y el impacto social estén profundamente conectados.</p>
+</div>
+</div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 40px">
+<h2 style="margin: 0 0 24px; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5578">Especialidades profesionales</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ specialties }}" as="s" hint-placeholder-count="6">
+<span class="chip" style="padding: 10px 18px; border-radius: 999px; background: #fff; border: 1px solid #D3C8F0; font-size: 15px; font-weight: 600">{{ s }}</span>
+</sc-for>
+</div>
+</section>
+
+<!-- FORMACIÓN -->
+<section id="formacion" style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 40px">
+<p style="margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Formación académica</p>
+<h2 style="margin: 0 0 40px; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800">Formación y estudios</h2>
+<div style="max-width: 820px">
+<div style="position: relative; padding: 0 0 32px 32px; border-left: 2px solid #CBBDF0; margin-left: 8px">
+<span style="position: absolute; left: -9px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: #5B47D6; border: 3px solid #fff; box-shadow: 0 0 0 2px #CBBDF0"></span>
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; color: #3B2E96">México · Jul. 2023 – Dic. 2025</p>
+<h3 style="margin: 0 0 6px; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2">Maestría en Tecnología Educativa</h3>
+<p style="margin: 0 0 8px; font-weight: 600; color: #463F63">Tecnológico de Monterrey</p>
+<p style="margin: 0; color: #5E5578; text-align: justify">Formación especializada en innovación educativa, diseño de experiencias de aprendizaje e integración pedagógica de tecnologías digitales.</p>
+</div>
+<div style="position: relative; padding: 0 0 32px 32px; border-left: 2px solid #CBBDF0; margin-left: 8px">
+<span style="position: absolute; left: -9px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: #5B47D6; border: 3px solid #fff; box-shadow: 0 0 0 2px #CBBDF0"></span>
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; color: #3B2E96">Lima, Perú · Ago. 2022 – Jun. 2023</p>
+<h3 style="margin: 0 0 6px; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2">Especialización en Capacitación y Formación Docente</h3>
+<p style="margin: 0 0 8px; font-weight: 600; color: #463F63">Pontificia Universidad Católica del Perú (PUCP)</p>
+<p style="margin: 0; color: #5E5578; text-align: justify">Formación especializada en diseño de estrategias formativas y fortalecimiento de competencias profesionales docentes.</p>
+</div>
+<div style="position: relative; padding: 0 0 32px 32px; border-left: 2px solid #CBBDF0; margin-left: 8px">
+<span style="position: absolute; left: -9px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: #5B47D6; border: 3px solid #fff; box-shadow: 0 0 0 2px #CBBDF0"></span>
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; color: #3B2E96">Lima, Perú · Ene. 2021 – Dic. 2021</p>
+<h3 style="margin: 0 0 6px; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2">Especialización en Gestión e Innovación Pedagógica</h3>
+<p style="margin: 0 0 8px; font-weight: 600; color: #463F63">Universidad Nacional de Educación Enrique Guzmán y Valle – La Cantuta</p>
+<p style="margin: 0; color: #5E5578; text-align: justify">Formación en gestión pedagógica, innovación educativa y mejora de los procesos de enseñanza y aprendizaje.</p>
+</div>
+<div style="position: relative; padding: 0 0 32px 32px; border-left: 2px solid #CBBDF0; margin-left: 8px">
+<span style="position: absolute; left: -9px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: #5B47D6; border: 3px solid #fff; box-shadow: 0 0 0 2px #CBBDF0"></span>
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; color: #3B2E96">Argentina · May. 2021 – Jul. 2021</p>
+<h3 style="margin: 0 0 6px; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2">Diplomado en Enseñanza y Aprendizaje en Red</h3>
+<p style="margin: 0 0 8px; font-weight: 600; color: #463F63">Universidad Champagnat</p>
+<p style="margin: 0; color: #5E5578; text-align: justify">Formación en entornos digitales de aprendizaje, enseñanza virtual y estrategias de aprendizaje colaborativo.</p>
+</div>
+<div style="position: relative; padding: 0 0 0 32px; border-left: 2px solid #CBBDF0; margin-left: 8px">
+<span style="position: absolute; left: -9px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: #5B47D6; border: 3px solid #fff; box-shadow: 0 0 0 2px #CBBDF0"></span>
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; color: #3B2E96">Lima, Perú · Mar. 2016 – Dic. 2020</p>
+<h3 style="margin: 0 0 6px; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2">Licenciatura en Educación Primaria</h3>
+<p style="margin: 0 0 8px; font-weight: 600; color: #463F63">Universidad Peruana Cayetano Heredia (UPCH)</p>
+<p style="margin: 0; color: #5E5578; text-align: justify">Formación profesional en pedagogía, diseño curricular, investigación educativa, evaluación del aprendizaje e innovación pedagógica.</p>
+</div>
+</div>
+
+<h3 style="margin: 64px 0 20px; font-size: 24px; letter-spacing: -0.02em">Formación complementaria</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px">
+<div class="tile" style="background: #fff; border: 1px solid #E0D7F5; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #3B2E96">Santiago, Chile · Nov. – Dic. 2026 · En curso</p>
+<h3 style="margin: 0; font-size: 21px; letter-spacing: -0.02em; line-height: 1.2">Formación en Innovación Social</h3>
+<p style="margin: 0; color: #463F63; font-weight: 600">Escuela Complutense Latinoamericana – Universidad Complutense de Madrid y Universidad de Chile</p>
+<p style="margin: 0; color: #5E5578; font-size: 15px; text-align: justify">Innovación social, inclusión digital, transformación tecnológica y desarrollo social.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #EFE9FC; color: #3B2E96; font-size: 12px; font-weight: 700">Innovación social</span><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #EFE9FC; color: #3B2E96; font-size: 12px; font-weight: 700">Inclusión digital</span></div>
+
+</div>
+<div class="tile" style="background: #fff; border: 1px solid #E0D7F5; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #3B2E96">México · Mar. 2024</p>
+<h3 style="margin: 0; font-size: 21px; letter-spacing: -0.02em; line-height: 1.2">Inteligencia Artificial en Educación</h3>
+<p style="margin: 0; color: #463F63; font-weight: 600">Tecnológico de Monterrey</p>
+<p style="margin: 0; color: #5E5578; font-size: 15px; text-align: justify">Certificación en el potencial de la inteligencia artificial para la educación.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #EFE9FC; color: #3B2E96; font-size: 12px; font-weight: 700">IA educativa</span><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #EFE9FC; color: #3B2E96; font-size: 12px; font-weight: 700">EdTech</span><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #EFE9FC; color: #3B2E96; font-size: 12px; font-weight: 700">Innovación</span></div>
+<p style="margin: 8px 0 0; font-size: 14px; color: #5E5578">ID de la credencial: 97640148</p><a href="https://www.credential.net/b04b6b10-5998-4588-9eec-1ef99833b13e" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; color: #5B47D6; text-underline-offset: 4px">Ver credencial ↗</a>
+</div>
+<div class="tile" style="background: #fff; border: 1px solid #E0D7F5; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #3B2E96">Lima, Perú · Mar. 2024</p>
+<h3 style="margin: 0; font-size: 21px; letter-spacing: -0.02em; line-height: 1.2">Gestión del Acompañamiento Pedagógico</h3>
+<p style="margin: 0; color: #463F63; font-weight: 600">Universidad Peruana Cayetano Heredia</p>
+<p style="margin: 0; color: #5E5578; font-size: 15px; text-align: justify">Formación en liderazgo pedagógico y acompañamiento a docentes.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #EFE9FC; color: #3B2E96; font-size: 12px; font-weight: 700">Liderazgo pedagógico</span><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #EFE9FC; color: #3B2E96; font-size: 12px; font-weight: 700">Formación docente</span></div>
+
+</div>
+<div class="tile" style="background: #fff; border: 1px solid #E0D7F5; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #3B2E96">México · Nov. 2022</p>
+<h3 style="margin: 0; font-size: 21px; letter-spacing: -0.02em; line-height: 1.2">Diseño Instruccional para el Aprendizaje Activo</h3>
+<p style="margin: 0; color: #463F63; font-weight: 600">Tecnológico de Monterrey</p>
+<p style="margin: 0; color: #5E5578; font-size: 15px; text-align: justify">Formación en diseño instruccional y aprendizaje activo.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #EFE9FC; color: #3B2E96; font-size: 12px; font-weight: 700">Instructional Design</span><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #EFE9FC; color: #3B2E96; font-size: 12px; font-weight: 700">Active Learning</span><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #EFE9FC; color: #3B2E96; font-size: 12px; font-weight: 700">LXD</span></div>
+<p style="margin: 8px 0 0; font-size: 14px; color: #5E5578">ID de la credencial: 2S5P8H2CCUCA</p>
+</div>
+</div>
+</section>
+
+<!-- RECONOCIMIENTOS -->
+<section id="reconocimientos" style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 40px">
+<p style="margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Premios y reconocimientos</p>
+<h2 style="margin: 0 0 40px; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800">Reconocimientos</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px">
+<article class="tile" style="background: #E9E0FA; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #3B2E96">Diciembre de 2023 · Perú</p>
+<h3 style="margin: 0; font-size: 26px; letter-spacing: -0.02em; line-height: 1.15">Peruanas que Brillan 2023</h3>
+<p style="margin: 0; font-size: 17px; font-weight: 700; color: #4A3AA8">Ganadora – Categoría Tecnología</p>
+<p style="margin: 0; font-size: 14px; color: #463F63">Presidencia de la República del Perú y Ministerio de la Mujer y Poblaciones Vulnerables (MIMP)</p>
+<p style="margin: 0; text-align: justify">Reconocida como ganadora en la categoría Tecnología del concurso «Peruanas que Brillan», por mi contribución a la innovación tecnológica y la transformación de la educación en contextos rurales.</p><p style="margin: 0; text-align: justify">Este reconocimiento destaca mi compromiso con la reducción de las brechas digitales, la inclusión educativa y el desarrollo de soluciones tecnológicas orientadas a generar oportunidades de aprendizaje en comunidades rurales del Perú.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px"><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fff; color: #3B2E96; font-size: 12px; font-weight: 700">Innovación tecnológica</span><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fff; color: #3B2E96; font-size: 12px; font-weight: 700">Educación rural</span><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fff; color: #3B2E96; font-size: 12px; font-weight: 700">Impacto social</span><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fff; color: #3B2E96; font-size: 12px; font-weight: 700">Mujeres en tecnología</span></div>
+</article>
+<article class="tile" style="background: #E9E0FA; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #3B2E96">Julio de 2023</p>
+<h3 style="margin: 0; font-size: 26px; letter-spacing: -0.02em; line-height: 1.15">Women That Build Awards 2023</h3>
+<p style="margin: 0; font-size: 17px; font-weight: 700; color: #4A3AA8">Finalista</p>
+<p style="margin: 0; font-size: 14px; color: #463F63">Globant</p>
+<p style="margin: 0; text-align: justify">Reconocida como finalista de los Women That Build Awards, iniciativa que visibiliza y reconoce el talento y liderazgo de las mujeres en el ámbito tecnológico.</p><p style="margin: 0; text-align: justify">Mi participación estuvo vinculada a la creación de Iway, un robot digital basado en inteligencia artificial, diseñado para promover la interacción y generar nuevas oportunidades de aprendizaje entre estudiantes de comunidades rurales.</p><p style="margin: 0; text-align: justify">Este reconocimiento refleja mi interés por desarrollar soluciones educativas que articulen inteligencia artificial, innovación e inclusión digital.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px"><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fff; color: #3B2E96; font-size: 12px; font-weight: 700">Women in Tech</span><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fff; color: #3B2E96; font-size: 12px; font-weight: 700">Inteligencia artificial</span><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fff; color: #3B2E96; font-size: 12px; font-weight: 700">EdTech</span><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fff; color: #3B2E96; font-size: 12px; font-weight: 700">Innovación educativa</span></div>
+</article>
+<article class="tile" style="background: #E9E0FA; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #3B2E96">Octubre de 2020 · Perú</p>
+<h3 style="margin: 0; font-size: 26px; letter-spacing: -0.02em; line-height: 1.15">Beca de Estímulo a la Investigación Fernando Porturas Plaza</h3>
+<p style="margin: 0; font-size: 17px; font-weight: 700; color: #4A3AA8">Beneficiaria de beca de investigación</p>
+<p style="margin: 0; font-size: 14px; color: #463F63">Universidad Peruana Cayetano Heredia</p>
+<p style="margin: 0; text-align: justify">Beneficiaria de la beca de estímulo a la investigación por el desarrollo de un estudio orientado a comprender el involucramiento de las familias en el aprendizaje de sus hijos durante la emergencia sanitaria por COVID-19.</p><p style="margin: 0; text-align: justify">A partir de los hallazgos de la investigación, diseñé un plan de mejora enfocado en fortalecer la participación de los padres de familia en los procesos de educación remota.</p><p style="margin: 0; text-align: justify">Esta experiencia consolidó mi interés por la investigación aplicada, el diseño de intervenciones educativas y el acompañamiento familiar.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px"><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fff; color: #3B2E96; font-size: 12px; font-weight: 700">Investigación educativa</span><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fff; color: #3B2E96; font-size: 12px; font-weight: 700">Innovación social</span><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fff; color: #3B2E96; font-size: 12px; font-weight: 700">Educación remota</span><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fff; color: #3B2E96; font-size: 12px; font-weight: 700">Participación familiar</span></div>
+</article>
+</div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="max-width: 1240px; margin: 0 auto; padding: 88px 32px 72px">
+<div class="scrollrise" style="background: #3B2E96; color: #F1ECFB; border-radius: 36px; padding: 64px 48px">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #D9D0FA">Contacto</p>
+<h2 style="margin: 0 0 40px; max-width: 820px; font-size: clamp(38px, 5.6vw, 76px); line-height: 1; letter-spacing: -0.04em; font-weight: 800">Diseñemos juntos el futuro del aprendizaje.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px">
+<sc-for list="{{ contacts }}" as="c" hint-placeholder-count="4">
+<div style="border: 1px solid #6B5BC2; border-radius: 20px; padding: 18px 20px; min-height: 84px">
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #D9D0FA">{{ c.label }}</p>
+<sc-if value="{{ c.ready }}" hint-placeholder-val="{{ false }}">
+<a href="{{ c.href }}" style="font-size: 17px; font-weight: 600; color: #fff; word-break: break-word">{{ c.text }}</a>
+</sc-if>
+<sc-if value="{{ c.empty }}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 15px; color: #D9D0FA">{{ c.placeholder }}</span>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<footer style="max-width: 1240px; margin: 0 auto; padding: 0 32px 48px; color: #5E5578; font-size: 14px">
+<p style="margin: 0">© Keytlin García · Educational Product Designer &amp; Learning Experience Designer</p>
+</footer>
+</main>
+</sc-if>
+
+<!-- ============ CASE STUDY ============ -->
+<sc-if value="{{ isCase }}" hint-placeholder-val="{{ false }}">
+<main style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 72px">
+<button type="button" onClick="{{ backToProjects }}" style="min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #2B2152; background: transparent; font-size: 15px; font-weight: 700; color: #2B2152">← Volver a proyectos</button>
+
+<header class="rise" style="margin-top: 36px">
+<p style="margin: 0 0 14px; font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: {{ cur.color }}">Caso de estudio {{ cur.num }}</p>
+<h1 style="margin: 0; max-width: 980px; font-size: clamp(38px, 5.6vw, 76px); line-height: 1; letter-spacing: -0.04em; font-weight: 800">{{ cur.title }}</h1>
+</header>
+
+<div class="rise" style="margin-top: 36px; animation-delay: .1s">
+<dc-import name="Mockup" kind="{{ cur.kind }}" color="{{ cur.color }}" soft="{{ cur.soft }}" src="{{ cur.cover }}" label="{{ cur.coverLabel }}" box-h="460px" hint-size="100%,460px"></dc-import>
+</div>
+
+<div style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 2 1 480px; min-width: 0">
+<h2 style="margin: 0 0 14px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5578">Resumen del proyecto</h2>
+<p style="margin: 0; font-size: 21px; line-height: 1.5; white-space: pre-line">{{ cur.desc }}</p>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<sc-if value="{{ cur.hasOrg }}" hint-placeholder-val="{{ true }}">
+<div>
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #5E5578">Organización</p>
+<p style="margin: 0; font-size: 18px; font-weight: 600">{{ cur.org }}</p>
+</div>
+</sc-if>
+<div>
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #5E5578">Mi rol</p>
+<p style="margin: 0; font-size: 18px; font-weight: 600">{{ cur.role }}</p>
+</div>
+<sc-if value="{{ cur.hasLink }}" hint-placeholder-val="{{ false }}">
+<div>
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; color: #5E5578">Enlace público</p>
+<a href="{{ cur.linkUrl }}" target="_blank" rel="noopener noreferrer" style="font-size: 17px; font-weight: 700; color: {{ cur.color }}; text-underline-offset: 4px; word-break: break-word">{{ cur.linkLabel }} ↗</a>
+</div>
+</sc-if>
+</div>
+</div>
+
+<section style="margin-top: 72px">
+<p style="margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: {{ cur.color }}">Mi contribución profesional</p>
+<h2 style="margin: 0 0 32px; max-width: 760px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 800">¿Qué diseñé y cómo lo hice?</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px">
+<sc-for list="{{ cur.groups }}" as="g" hint-placeholder-count="4">
+<article class="tile" style="background: #fff; border: 1px solid #E0D7F5; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: {{ cur.soft }}; font-size: 13px; font-weight: 800; color: #2B2152">{{ g.n }}</span>
+<h3 style="margin: 0; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 800">{{ g.title }}</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #463F63">{{ g.text }}</p>
+</article>
+</sc-for>
+</div>
+</section>
+
+<sc-if value="{{ cur.hasHighlights }}" hint-placeholder-val="{{ false }}">
+<section style="margin-top: 64px">
+<h2 style="margin: 0 0 20px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5578">{{ cur.highlightsTitle }}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 20px">
+<sc-for list="{{ cur.highlights }}" as="h" hint-placeholder-count="2">
+<div class="tile" style="background: {{ cur.soft }}; border-radius: 24px; padding: 28px">
+<h3 style="margin: 0 0 10px; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2">{{ h.title }}</h3>
+<p style="margin: 0; font-size: 16px; color: #2B2152">{{ h.text }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<section style="margin-top: 64px">
+<h2 style="margin: 0 0 20px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5578">Competencias aplicadas</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ cur.tags }}" as="t" hint-placeholder-count="5">
+<span style="padding: 8px 16px; border-radius: 999px; background: {{ cur.soft }}; font-size: 14px; font-weight: 600">{{ t }}</span>
+</sc-for>
+</div>
+</section>
+
+<sc-if value="{{ cur.hasOwner }}" hint-placeholder-val="{{ true }}">
+<section style="margin-top: 64px; padding: 28px 32px; border-radius: 24px; background: {{ cur.soft }}">
+<h2 style="margin: 0 0 10px; font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #2B2152">Aviso de propiedad</h2>
+<p style="margin: 0; max-width: 860px; font-size: 17px; color: #2B2152">{{ cur.ownerNote }}</p>
+</section>
+</sc-if>
+
+<section style="margin-top: 64px">
+<h2 style="margin: 0 0 6px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5578">Galería de evidencias</h2>
+<p style="margin: 0 0 20px; font-size: 15px; color: #5E5578">Capturas parciales que muestran mi trabajo. Selecciona una para ampliarla.</p>
+<div id="galeria" role="region" aria-label="Galería de evidencias, carrusel" onMouseEnter="{{ galPause }}" onMouseLeave="{{ galResume }}" onTouchStart="{{ galHold }}" style="display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; padding: 4px 4px 16px; margin: 0 -4px">
+<sc-for list="{{ cur.evidLoop }}" as="e" hint-placeholder-count="4">
+<button type="button" class="tile" onClick="{{ e.open }}" aria-label="{{ e.aria }}" aria-hidden="{{ e.hid }}" tabIndex="{{ e.tab }}" style="flex: none; width: min(84%, 440px); position: relative; overflow: hidden; aspect-ratio: 4 / 3; border: 0; border-radius: 20px; background: {{ cur.soft }}; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; text-align: left; color: #2B2152; font-size: 15px; font-weight: 700">
+<sc-if value="{{ e.hasImg }}" hint-placeholder-val="{{ false }}">
+<img src="{{ e.img }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top">
+</sc-if>
+<sc-if value="{{ e.hasVideo }}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(74,58,168,0.92); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"></path></svg></span>
+</sc-if>
+<sc-if value="{{ e.noImg }}" hint-placeholder-val="{{ false }}">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{ cur.color }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="position: relative; margin-bottom: auto"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="M21 16l-5-5-8 9"></path></svg>
+</sc-if>
+<span style="position: relative; padding: 5px 10px; border-radius: 10px; background: rgba(255,255,255,0.92)">{{ e.label }}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 8px">
+<button type="button" onClick="{{ galPrev }}" aria-label="Evidencia anterior" style="width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #4A3AA8; background: #fff; color: #4A3AA8; font-size: 22px">←</button>
+<button type="button" onClick="{{ galNext }}" aria-label="Evidencia siguiente" style="width: 48px; height: 48px; border-radius: 50%; border: 0; background: #4A3AA8; color: #fff; font-size: 22px">→</button>
+<span style="font-size: 13px; color: #5E5578">Se mueve continuamente; pasa el cursor para pausar.</span>
+</div>
+</section>
+
+<section style="margin-top: 64px; border-top: 1px solid #D3C8F0; padding-top: 28px">
+<p style="margin: 0; max-width: 880px; font-size: 14px; line-height: 1.6; color: #5E5578">Este proyecto se presenta exclusivamente con fines de acreditación de experiencia profesional. Los productos, plataformas y materiales se encuentran sujetos a los derechos de propiedad intelectual y acuerdos contractuales de sus respectivos titulares.</p>
+</section>
+
+<div style="margin-top: 40px">
+<button type="button" onClick="{{ backToProjects }}" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: #4A3AA8; color: #fff; font-size: 15px; font-weight: 700">← Ver más proyectos</button>
+</div>
+</main>
+</sc-if>
+
+<!-- LIGHTBOX -->
+<sc-if value="{{ lightbox.open }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Evidencia ampliada" style="position: fixed; inset: 0; z-index: 50; background: rgba(43,33,82,0.88); display: flex; align-items: center; justify-content: center; padding: 24px">
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%">
+<sc-if value="{{ lightbox.hasImg }}" hint-placeholder-val="{{ false }}">
+<img src="{{ lightbox.img }}" alt="{{ lightbox.label }}" style="display: block; max-width: min(100%, 960px); max-height: 82vh; border-radius: 16px; background: #fff">
+</sc-if>
+<sc-if value="{{ lightbox.hasVideo }}" hint-placeholder-val="{{ false }}">
+<video src="{{ lightbox.video }}" poster="{{ lightbox.img }}" controls="{{ true }}" autoPlay="{{ true }}" playsInline="{{ true }}" style="display: block; max-width: min(100%, 960px); max-height: 80vh; border-radius: 16px; background: #000"></video>
+</sc-if>
+<sc-if value="{{ lightbox.noImg }}" hint-placeholder-val="{{ true }}">
+<div style="width: min(86vw, 900px); aspect-ratio: 16 / 10; border-radius: 24px; background: {{ lightbox.soft }}; display: flex; align-items: center; justify-content: center; text-align: center; padding: 32px">
+<div>
+<p style="margin: 0 0 8px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; text-align: center">{{ lightbox.label }}</p>
+<p style="margin: 0; font-size: 15px; color: #2B2152; text-align: center">Reemplaza este espacio con una captura o fotografía real y autorizada.</p>
+</div>
+</div>
+</sc-if>
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #fff; text-align: center">{{ lightbox.label }}</p>
+<button type="button" onClick="{{ closeLightbox }}" aria-label="Cerrar" style="position: absolute; top: 10px; right: 10px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #4A3AA8; color: #fff; font-size: 22px">×</button>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#5B47D6","section":"Estilo"},"email":{"editor":"text","default":"keytlin13.01@gmail.com","section":"Contacto"},"linkedin":{"editor":"text","default":"https://www.linkedin.com/in/keytgarcia/","section":"Contacto"},"$preview":{"width":1440,"height":7200}}'>
+const FILTERS = ['Product Design','Inteligencia artificial','Diseño instruccional','Diseño de materiales','Diseño conversacional','STEAM','Formación docente','Educación rural'];
+
+const SPECIALTIES = ['Educational Product Design','Learning Experience Design','Diseño instruccional','Inteligencia artificial educativa','Diseño conversacional','Diseño de materiales educativos','Pedagogía Digital STEAM','Innovación social'];
+
+const PROJECTS = [
+  { id: 'amelia', num: '01', name: 'AMELIA', title: 'AMELIA – Inteligencia artificial para la educación', role: 'Educational Product Designer y líder pedagógica', org: '', kind: 'duo', color: '#5B47D6', soft: '#ECE7FF',
+    desc: 'AMELIA es una solución tecnológica basada en inteligencia artificial que busca transformar la práctica docente mediante herramientas de planificación curricular, evaluación y generación de recursos educativos contextualizados. Mi participación abarca el diseño pedagógico y funcional del producto, desde la conceptualización de nuevas funcionalidades y experiencias de usuario hasta el diseño de los contenidos educativos que proporciona la inteligencia artificial, considerando la diversidad de contextos, niveles educativos y necesidades de aprendizaje.',
+    contrib: ['Diseño de la plataforma educativa AMELIA','Diseño de producto educativo digital','Diseño de la experiencia pedagógica del usuario','Diseño de interfaces y funcionalidades desde una perspectiva educativa','Participación en el diseño de AMELIA Web 3.0','Diseño de los flujos conversacionales de WhatsApp','Diseño pedagógico de los contenidos que brinda la inteligencia artificial','Diseño de actividades, recursos y herramientas educativas','Definición de criterios pedagógicos para los agentes de IA','Validación de las respuestas y contenidos educativos','Integración del Diseño Universal para el Aprendizaje','Adaptación de funcionalidades a contextos multigrado y rurales','Diseño del modelo de acompañamiento docente','Implementación territorial y evaluación de resultados'],
+    evid: [{ label: 'AMELIA Web: pantalla de inicio', img: './assets/678d9bb21e8613fc4593689309e663ce.png' }, { label: 'AMELIA en WhatsApp', img: './assets/db917e48a36202eb888e29c25adc2a63.png' }, { label: 'Guía pedagógica de prototipo STEAM', img: './assets/22b0152bba385e6cccddf29dcfb5c7d2.png' }, { label: 'Ficha de trabajo de Matemática', img: './assets/c7317b9d0b102232b6a5696d6fc23a5e.png' }, { label: 'Cuento ilustrado: la historia de Lilia Chauca', img: './assets/5960f7657378edc30e94916329a4b228.png' }],
+    cover: './assets/678d9bb21e8613fc4593689309e663ce.png',
+    tags: ['Product Design','Inteligencia artificial','EdTech','Diseño conversacional','Diseño pedagógico','Educación rural','Formación docente'],
+    links: [{ label: 'amelia.pe', url: 'https://amelia.pe/' }, { label: 'WhatsApp de AMELIA', url: 'https://wa.me/51908670578' }] },
+  { id: 'ensena-peru', num: '02', name: 'Enseña Perú', title: 'Sistema de Inteligencia Artificial para las Familias', role: 'Educational Product Designer & Instructional Designer', org: 'Enseña Perú, en alianza con Cisco', owner: 'Enseña Perú', kind: 'phone', color: '#B3362C', soft: '#FDE6E3',
+    short: 'Diseño pedagógico de un asistente virtual basado en inteligencia artificial que promueve el desarrollo de habilidades de lectura y escritura en la primera infancia mediante experiencias educativas interactivas a través de WhatsApp, fortaleciendo la participación de las familias en el aprendizaje.',
+    desc: 'El Sistema de Inteligencia Artificial para las Familias es una iniciativa de Enseña Perú, en alianza con Cisco, orientada a fortalecer los aprendizajes de niños y niñas de Inicial de 5 años, primero y segundo grado de primaria, en el ámbito de la UGEL Ascope, La Libertad.\n\nLa propuesta integra inteligencia artificial y WhatsApp como canales accesibles para acercar experiencias educativas a las familias, promoviendo el desarrollo de habilidades comunicativas y fortaleciendo su rol como acompañantes del aprendizaje.\n\nMi participación se centró en el diseño pedagógico del producto, la conceptualización de las actividades educativas, el diseño de los flujos conversacionales y el desarrollo de materiales y estrategias de acompañamiento familiar.',
+    contrib: ['Diseño pedagógico del producto mínimo viable','Diseño de experiencias conversacionales','Diseño de flujos educativos en WhatsApp','Diseño de actividades de lectura y escritura','Diseño de actividades diferenciadas para Inicial de 5 años, primero y segundo de primaria','Diseño de criterios pedagógicos para el asistente virtual','Diseño de fichas y recursos educativos','Diseño de talleres dirigidos a familias','Contextualización de experiencias educativas'],
+    evid: [{ label: 'Lia, la asistente virtual en WhatsApp', img: './assets/43c5e06ad0dcd7e2e97be1a4492c94b8.jpg' }, { label: 'Lectura ilustrada enviada por WhatsApp', img: './assets/33556b589e57f589b65e403ed24a7d90.jpg' }, { label: 'Panel de fichas educativas y recursos', img: './assets/880b27b0b9140e0fff5319b5f8389ef8.jpg' }, { label: 'Familias usando Lia en WhatsApp', img: './assets/2f5fd1afe53ce752624c17e557202079.jpg' }, { label: 'Taller con familias sobre inteligencia artificial', img: './assets/5f942eda6f93699ec15ca4803690ec7e.jpg' }],
+    cover: './assets/43c5e06ad0dcd7e2e97be1a4492c94b8.jpg',
+    tags: ['Inteligencia artificial','Product Design','Diseño conversacional','Diseño instruccional','Alfabetización inicial','Innovación social','EdTech','Educación infantil'], links: [] },
+  { id: 'ruta-docente', num: '03', name: 'Ruta Docente', title: 'Ruta Docente – Aprendizaje personalizado para docentes', role: 'Educational Product Designer & Pedagogical Lead', org: 'JGM Innovation', owner: 'JGM Innovation', kind: 'browser', color: '#0B6E70', soft: '#DDF3F3',
+    short: 'Diseño de un producto educativo digital desarrollado para JGM Innovation, orientado a la preparación de docentes para los concursos de Nombramiento y Ascenso Magisterial en el Perú. Integra un tutor virtual con inteligencia artificial, rutas personalizadas de aprendizaje, evaluación diagnóstica y estrategias de retroalimentación formativa.',
+    desc: 'Ruta Docente es un producto educativo digital desarrollado para JGM Innovation, cuyo propósito es acompañar a los docentes peruanos en su preparación para los concursos de Nombramiento Docente y Ascenso en la Carrera Pública Magisterial.\n\nLa propuesta integra inteligencia artificial, aprendizaje adaptativo y evaluación formativa para ofrecer una experiencia de preparación personalizada, considerando el nivel educativo, la especialidad, los conocimientos previos y las necesidades de aprendizaje de cada docente.\n\nUno de sus principales componentes es un tutor virtual con inteligencia artificial, diseñado para acompañar al docente durante su proceso de aprendizaje, resolver dudas, explicar conceptos, generar situaciones pedagógicas y brindar retroalimentación personalizada.\n\nMi participación comprende la conceptualización y diseño del producto digital, el diseño de la plataforma, la arquitectura pedagógica, el diseño instruccional de los programas de preparación y el diseño pedagógico y conversacional del tutor virtual.',
+    contrib: ['Educational Product Design', 'Diseño del tutor virtual con inteligencia artificial', 'Diseño de rutas personalizadas de aprendizaje', 'Diseño de evaluación diagnóstica', 'Diseño instruccional de programas de preparación', 'Diseño de bancos de preguntas y casos pedagógicos', 'Diseño pedagógico de agentes de inteligencia artificial', 'Diseño de contenidos y recursos educativos', 'Diseño de retroalimentación inteligente', 'Diseño del seguimiento del aprendizaje'],
+    evid: [{ label: 'Interfaz de práctica de la plataforma', img: './assets/91d8d9239b86add3fe246656d8da8594.png' }, { label: 'Hoja de ruta funcional y las cinco habilidades de IA', img: './assets/f3e01de207e4d71d2f86cfbd4b58def9.png' }, { label: 'Arquitectura multiperfil de cobertura académica', img: './assets/0372ef513bc984dc53d044d8635f28a8.png' }],
+    cover: './assets/91d8d9239b86add3fe246656d8da8594.png',
+    tags: ['Product Design', 'Inteligencia artificial', 'AI Tutor Design', 'Adaptive Learning', 'EdTech', 'Diseño instruccional', 'Formación docente', 'Evaluación formativa'], links: [{ label: 'jgminnovation.org', url: 'https://www.jgminnovation.org/' }] },
+  { id: 'centry-class', num: '04', name: 'Centry Class', title: 'Centry Class – Diseño instruccional de una plataforma de formación profesional', role: 'Diseñadora instruccional', org: 'Centry Class', kind: 'browser', color: '#1D4ED8', soft: '#E0E9FD',
+    desc: 'Diseño instruccional y pedagógico de una plataforma de aprendizaje digital especializada en el desarrollo de competencias profesionales. Incluye la creación del modelo educativo Centry 2.0 y del flujo del Coach IA.',
+    contrib: ['Creación del modelo educativo Centry 2.0, organizado en seis momentos pedagógicos por sesión','Diseño del flujo del Coach IA','Diseño de plantillas del curso base','Diseño instruccional de la plataforma','Diseño de Programs','Diseño de programas formativos base','Diseño de estructuras curriculares','Diseño de módulos y secuencias didácticas','Diseño de actividades de aprendizaje','Diseño de experiencias educativas digitales','Diseño de rúbricas de evaluación','Diseño de criterios e indicadores de desempeño','Articulación de competencias, contenidos, actividades y evaluación','Diseño de recursos y orientaciones pedagógicas'],
+    evid: [{ label: 'Página principal de la plataforma', img: './assets/a9e91d4236c1eb957a2c59d87cae915b.png' }, { label: 'Página de un curso', img: './assets/621049fd0db5bcc2322ccb557499b990.png' }, { label: 'Cursos destacados', img: './assets/306ba93fdcc0b3c46f4b1c19220549c7.png' }, { label: 'Portada de la propuesta del modelo didáctico', img: './assets/ea983de766908b6f8a6432afa9e2f7b9.png' }, { label: 'El modelo Centry 2.0: seis momentos pedagógicos', img: './assets/5094fb9aa4421fb9df52714e1d75ca57.png' }, { label: 'Plantilla del curso base: logros por unidad y sesión', img: './assets/b4de81a631b4d54050e2ca010911aea0.png' }, { label: 'Plantilla del curso base: logro del curso y perfil del alumno', img: './assets/2b7429ea585cb351be993d6fe7d332cd.png' }],
+    cover: './assets/a9e91d4236c1eb957a2c59d87cae915b.png',
+    highlights: [{ title: 'El modelo educativo Centry 2.0', text: 'Organiza cada sesión semanal en seis momentos pedagógicos secuenciales: activación, contextualización, contenido técnico, conexión con el proyecto, síntesis y metacognición, y entregable y puente. Parte de un principio organizador: logro, evidencia y actividad.' }, { title: 'Flujo del Coach IA', text: 'El Coach IA no reemplaza al docente. Su rol es específico y acotado: mantener al alumno activo entre sesiones, apoyar el avance del proyecto final y detectar señales de abandono antes de que ocurran. Es el hilo conductor pedagógico del programa en los 7 días que separan cada clase.' }],
+    tags: ['Diseño instruccional','E-learning','Product Design','Diseño curricular','Evaluación del aprendizaje','EdTech'], links: [{ label: 'centryclass.com', url: 'https://www.centryclass.com/' }] },
+  { id: 'concytec', num: '05', name: 'CONCYTEC', title: 'Programa de Pedagogía Digital STEAM para Clubes de Ciencia y Tecnología', role: 'Instructional Designer & Educational Technology Specialist', org: 'Consejo Nacional de Ciencia, Tecnología e Innovación Tecnológica – CONCYTEC', kind: 'doc', color: '#A02A68', soft: '#FBE3EF',
+    short: 'Diseño pedagógico e instruccional de un programa de formación dirigido a más de 500 docentes de Clubes de Ciencia y Tecnología, orientado al fortalecimiento de competencias digitales y pedagógicas mediante la integración del enfoque STEAM, la inteligencia artificial y herramientas tecnológicas para la enseñanza de la ciencia.',
+    desc: 'El Programa de Pedagogía Digital STEAM para Clubes de Ciencia y Tecnología es una propuesta formativa dirigida a más de 500 docentes, orientada a fortalecer sus competencias para integrar la ciencia, la tecnología, la ingeniería, el arte y las matemáticas en experiencias educativas innovadoras.\n\nEl programa busca proporcionar a los docentes herramientas pedagógicas y tecnológicas que les permitan promover la indagación científica, el pensamiento crítico, la creatividad, la resolución de problemas y el desarrollo de proyectos interdisciplinarios con sus estudiantes.\n\nMi participación se centró en el diseño integral del programa formativo, desde la conceptualización de la propuesta pedagógica y la arquitectura curricular hasta el diseño instruccional de las sesiones, actividades prácticas, materiales educativos e instrumentos de evaluación.\n\nLa propuesta articula el enfoque STEAM con la inteligencia artificial, los simuladores digitales y otras herramientas tecnológicas, promoviendo su integración significativa en las experiencias de aprendizaje de los Clubes de Ciencia y Tecnología.',
+    contrib: ['Diseño integral del programa formativo','Diseño instruccional','Diseño de experiencias de aprendizaje STEAM','Integración pedagógica de inteligencia artificial','Integración de herramientas y recursos tecnológicos','Diseño de materiales educativos digitales','Diseño de proyectos y actividades de aplicación','Diseño de estrategias e instrumentos de evaluación','Diseño de formación docente a gran escala'],
+    highlightsTitle: 'Alcance del proyecto',
+    highlights: [{ title: '+500 docentes', text: 'Población objetivo del programa: docentes de Clubes de Ciencia y Tecnología.' },{ title: 'Perú', text: 'Contexto de intervención.' },{ title: 'STEAM', text: 'Enfoque pedagógico interdisciplinario.' },{ title: 'Inteligencia artificial', text: 'Integración de tecnologías emergentes.' },{ title: 'Formación docente', text: 'Desarrollo de competencias profesionales.' }],
+    evid: [{ label: 'Aula virtual del programa: sesiones de creación de prototipos con IA', img: './assets/e3917f52190a51f29c4b86dc7bdaaea1.png' }, { label: 'Presentación formativa: creación de prototipos digitales con IA', img: './assets/83bf65d54cca339e867a2812ede8acbe.png' }, { label: 'PromptLab: herramienta para convertir un problema en un prompt', img: './assets/a3dd179d30c0c99e5909d589a1b54781.png' }],
+    cover: './assets/83bf65d54cca339e867a2812ede8acbe.png',
+    tags: ['Instructional Design','STEAM','Inteligencia artificial','Formación docente','Diseño curricular','Competencias digitales','Innovación educativa','Diseño de materiales'], links: [] },
+  { id: 'upn', num: '06', name: 'Universidad Privada del Norte – UPN', title: 'Diseño de materiales educativos para Tesis I y Tesis II', role: 'Diseñadora de materiales educativos y especialista pedagógica', org: 'Universidad Privada del Norte (UPN)', kind: 'browser', color: '#334155', soft: '#E4E8EE',
+    desc: 'Diseño de materiales y recursos pedagógicos para fortalecer los procesos de enseñanza y acompañamiento docente en los cursos universitarios de Tesis I y Tesis II, entre ellos una guía digital para docentes con orientaciones prácticas de asesoría, retroalimentación y uso de herramientas de inteligencia artificial con criterio académico, además de videos y materiales para docentes.',
+    contrib: ['Diseño de materiales educativos para docentes universitarios','Diseño de recursos pedagógicos vinculados a la enseñanza de la investigación','Diseño de presentaciones y orientaciones pedagógicas','Diseño de materiales para el fortalecimiento de competencias docentes','Organización y estructuración didáctica de contenidos','Diseño de recursos de apoyo para los cursos de Tesis I y Tesis II','Elaboración de orientaciones para la mejora de la práctica docente'],
+    evid: [{ label: 'Guía: Seguimiento Pedagógico de Tesis', img: './assets/6eddc98d0febfcb97141f084bc582367.png' }, { label: '¿Qué necesitas resolver hoy?', img: './assets/4291faf2d1dc12522b48cee0c0ac16e7.png' }, { label: 'ROCEF: crea mejores instrucciones para Copilot', img: './assets/8d4abfaa30c66188ad8fa4fc8bc3ee47.png' }, { label: 'Generador de instrucciones ROCEF', img: './assets/9fdd7a8cb2189a50e556cb9dd817807a.png' }, { label: 'Herramientas de IA según la dificultad del estudiante', img: './assets/0eb635b1feaa9e0d6da06e8f4c1c694b.png' }],
+    cover: './assets/6eddc98d0febfcb97141f084bc582367.png',
+    tags: ['Educación superior','Diseño de materiales','Diseño instruccional','Inteligencia artificial','EdTech','Investigación','Formación docente'],
+    links: [{ label: 'upntesis.vercel.app', url: 'https://upntesis.vercel.app/' }] },
+  { id: 'tiza', num: '07', name: 'Tiza S.A.C.', title: 'Diseño de materiales y recursos educativos digitales', role: 'Diseñadora de materiales educativos digitales', org: 'Tiza S.A.C.', kind: 'doc', color: '#B23A0A', soft: '#FFE8DC',
+    desc: 'Diseño y desarrollo de materiales pedagógicos editables en PowerPoint o Google Slides para educadores de Inicial y Primaria, junto con juegos educativos y materiales digitales e imprimibles, orientados a facilitar experiencias de enseñanza y aprendizaje mediante recursos visuales, claros y didácticamente estructurados.',
+    contrib: ['Diseño de materiales educativos digitales','Diseño de presentaciones educativas en PowerPoint','Diseño de materiales imprimibles','Diseño de fichas y recursos de aprendizaje','Organización pedagógica de contenidos','Diseño visual de información educativa','Desarrollo de recursos de apoyo para actividades de aprendizaje','Adaptación de contenidos a diferentes formatos educativos','Integración de criterios pedagógicos y visuales en los materiales'],
+    evid: [{ label: 'Portada: la magia de la multiplicación', img: './assets/4cd52f1c6dd990cf0852666e77d45d79.png' }, { label: 'Juego Mario', img: './assets/e119ee3aacfa649d0c27b43480e6d4f4.jpg', video: './assets/15765d579938e903a2e9c268838be2cf.mp4' }, { label: 'Juego Felices Fiestas Perú', img: './assets/6d5800fa5172616aaf3b5171701c008b.jpg', video: './assets/c9a01411e470f6399569b1bfc185c361.mp4' }, { label: 'Material para Inicial', img: './assets/217f07c42e1df095118edc53de250b6f.jpg', video: './assets/0ac176713850bac1319c6c08a879e4e5.mp4' }, { label: 'Juego Preguntados Perú', img: './assets/27e6cbaa07f3571adfe41f1ac58eb9ee.jpg', video: './assets/870a667904fd6ea10ca5fe6242648607.mp4' }],
+    cover: './assets/4cd52f1c6dd990cf0852666e77d45d79.png',
+    tags: ['Diseño de materiales','Recursos educativos digitales','Diseño pedagógico','Diseño instruccional','PowerPoint','Google Slides','Imprimibles'], links: [] }
+];
+
+const GROUPS = {"concytec": [{"title": "Diseño integral del programa formativo", "text": "Conceptualización y diseño de la propuesta pedagógica del Programa de Pedagogía Digital STEAM, definición de sus objetivos formativos, competencias, estructura curricular y metodología de enseñanza y aprendizaje."}, {"title": "Diseño instruccional", "text": "Diseño de módulos formativos, sesiones de aprendizaje, secuencias didácticas, actividades prácticas y experiencias de formación docente, articulando los resultados de aprendizaje con los contenidos, recursos y estrategias de evaluación."}, {"title": "Diseño de experiencias de aprendizaje STEAM", "text": "Diseño de experiencias interdisciplinarias que integran ciencia, tecnología, ingeniería, arte y matemáticas mediante actividades de indagación, experimentación, resolución de problemas y desarrollo de proyectos contextualizados."}, {"title": "Integración pedagógica de inteligencia artificial", "text": "Diseño de estrategias y actividades formativas orientadas al uso significativo de la inteligencia artificial generativa para la planificación de experiencias educativas, creación de recursos, exploración científica y desarrollo de proyectos STEAM."}, {"title": "Integración de herramientas y recursos tecnológicos", "text": "Selección e integración pedagógica de herramientas digitales, simuladores interactivos y tecnologías emergentes que facilitan la experimentación, visualización de fenómenos científicos y comprensión de conceptos complejos."}, {"title": "Diseño de materiales educativos digitales", "text": "Diseño y desarrollo de presentaciones formativas, guías pedagógicas, recursos visuales, fichas de actividades, orientaciones metodológicas y materiales de apoyo para facilitar la comprensión y aplicación de los contenidos del programa."}, {"title": "Diseño de proyectos y actividades de aplicación", "text": "Diseño de retos, actividades prácticas y propuestas de proyectos STEAM que permiten a los docentes transferir los aprendizajes adquiridos a situaciones reales de sus instituciones educativas y Clubes de Ciencia y Tecnología."}, {"title": "Diseño de estrategias e instrumentos de evaluación", "text": "Diseño de criterios de evaluación, rúbricas, actividades de aplicación y evidencias de aprendizaje orientadas a valorar el desarrollo de competencias pedagógicas, digitales y metodológicas de los docentes participantes."}, {"title": "Diseño de formación docente a gran escala", "text": "Estructuración de una propuesta formativa dirigida a más de 500 docentes, considerando criterios de escalabilidad, claridad metodológica, accesibilidad de los recursos y diversidad de contextos educativos."}], "ruta-docente": [{"title": "Educational Product Design", "text": "Conceptualización y diseño del producto educativo digital, definición de funcionalidades, prototipado de interfaces, arquitectura de contenidos y diseño de la experiencia de usuario, considerando las necesidades de preparación de los docentes."}, {"title": "Diseño del tutor virtual con inteligencia artificial", "text": "Diseño pedagógico y funcional de un tutor virtual inteligente que acompaña al docente durante su preparación. Definición de su comportamiento pedagógico, personalidad, estilo comunicativo, flujos conversacionales y estrategias de mediación, explicación y retroalimentación personalizada."}, {"title": "Diseño de rutas personalizadas de aprendizaje", "text": "Diseño de experiencias de aprendizaje adaptativo que organizan contenidos, actividades y evaluaciones de acuerdo con las fortalezas, necesidades y progreso de cada docente, promoviendo una preparación flexible, progresiva y autónoma."}, {"title": "Diseño de evaluación diagnóstica", "text": "Diseño de instrumentos de evaluación diagnóstica orientados a identificar conocimientos previos, fortalezas y oportunidades de mejora, considerando el nivel educativo y la especialidad de cada docente."}, {"title": "Diseño instruccional de programas de preparación", "text": "Diseño de la arquitectura curricular y pedagógica de los programas de Nombramiento y Ascenso Docente, articulando temarios, contenidos, competencias, actividades de aprendizaje y estrategias de evaluación."}, {"title": "Diseño de bancos de preguntas y casos pedagógicos", "text": "Diseño y validación pedagógica de preguntas, casos contextualizados y situaciones relacionadas con la práctica docente, diferenciadas por niveles educativos y especialidades, orientadas al razonamiento y la toma de decisiones pedagógicas."}, {"title": "Diseño pedagógico de agentes de inteligencia artificial", "text": "Conceptualización de agentes especializados en la generación de rutas de aprendizaje, diseño de sesiones de estudio, creación de casos pedagógicos, retroalimentación formativa y reajuste de las experiencias de aprendizaje."}, {"title": "Diseño de contenidos y recursos educativos", "text": "Diseño de contenidos formativos, sesiones de estudio, actividades prácticas, recursos de aprendizaje y explicaciones pedagógicas, orientados al fortalecimiento de las competencias profesionales docentes."}, {"title": "Diseño de retroalimentación inteligente", "text": "Diseño de estrategias de retroalimentación mediadas por inteligencia artificial que permiten al docente comprender sus errores, analizar sus respuestas, reflexionar sobre su práctica y consolidar sus aprendizajes."}, {"title": "Diseño del seguimiento del aprendizaje", "text": "Diseño de funcionalidades orientadas a la visualización del progreso, seguimiento de competencias, identificación de aprendizajes pendientes y actualización de las rutas personalizadas de preparación."}], "amelia": [{"title": "Educational Product Design", "text": "Diseño de la plataforma AMELIA Web 3.0, conceptualización de funcionalidades, organización de interfaces, arquitectura de contenidos y diseño de experiencias de usuario centradas en las necesidades pedagógicas de los docentes."}, {"title": "Diseño conversacional – WhatsApp", "text": "Diseño de flujos conversacionales, rutas de interacción, opciones de navegación y experiencias educativas mediadas por inteligencia artificial a través de WhatsApp, priorizando la accesibilidad y facilidad de uso."}, {"title": "Diseño pedagógico de agentes de inteligencia artificial", "text": "Diseño de directrices pedagógicas, criterios de generación de contenidos, estructuras de respuesta y procesos de validación de los agentes de inteligencia artificial, asegurando su pertinencia curricular, coherencia didáctica y contextualización educativa."}, {"title": "Diseño Universal para el Aprendizaje (DUA)", "text": "Diseño y desarrollo de materiales educativos basados en el Diseño Universal para el Aprendizaje, incorporando múltiples formas de implicación, representación, acción y expresión. Integración del enfoque DUA en las funcionalidades de AMELIA, promoviendo la generación de recursos accesibles, flexibles y adaptados a la diversidad de necesidades y características de los estudiantes."}, {"title": "Diseño de contenidos y materiales educativos", "text": "Diseño pedagógico de los contenidos y recursos generados por AMELIA, incluyendo sesiones de aprendizaje, unidades didácticas, proyectos, fichas educativas, planes lectores, rúbricas, instrumentos de evaluación y materiales contextualizados."}, {"title": "Diseño pedagógico para aulas multigrado", "text": "Diseño y adaptación de funcionalidades y recursos educativos para instituciones educativas rurales, unidocentes y multigrado, considerando la diferenciación de desempeños, criterios de evaluación y actividades de aprendizaje por grado."}, {"title": "Innovación educativa y enfoque STEAM", "text": "Diseño de funcionalidades y experiencias de aprendizaje orientadas a la indagación científica, el desarrollo de prototipos, la resolución de problemas y la implementación de proyectos interdisciplinarios mediante inteligencia artificial."}, {"title": "Liderazgo y acompañamiento pedagógico", "text": "Diseño del modelo de acompañamiento docente, estrategias de formación, implementación territorial, seguimiento de la adopción tecnológica y evaluación de la experiencia de los usuarios en contextos educativos diversos."}], "ensena-peru": [{"title": "Diseño pedagógico del producto digital", "text": "Diseño de la arquitectura pedagógica del producto mínimo viable (MVP), definición de las funcionalidades educativas, organización de actividades y conceptualización de la experiencia de usuario, considerando las necesidades de las familias y los niveles de desarrollo infantil."}, {"title": "Diseño de flujos conversacionales en WhatsApp", "text": "Diseño de experiencias conversacionales interactivas, rutas de navegación, secuencias de interacción, mensajes educativos y estrategias de retroalimentación, utilizando un lenguaje cercano, sencillo y accesible para las familias."}, {"title": "Diseño pedagógico de agentes de inteligencia artificial", "text": "Elaboración de directrices pedagógicas para el comportamiento del asistente virtual, criterios de generación de contenidos, estrategias de mediación y orientaciones para adaptar las interacciones a las características y necesidades de aprendizaje de cada nivel educativo."}, {"title": "Diseño de actividades de lectura y escritura", "text": "Diseño de experiencias educativas orientadas al desarrollo de la comprensión lectora, conciencia fonológica, expresión oral, ampliación del vocabulario y escritura inicial, mediante actividades lúdicas que pueden realizarse en el hogar."}, {"title": "Diseño de materiales y recursos educativos", "text": "Diseño de fichas pedagógicas, recursos visuales, orientaciones para las familias y materiales de apoyo para las actividades del asistente virtual, considerando su visualización en dispositivos móviles y facilidad de aplicación en el hogar."}, {"title": "Diseño curricular y diferenciación por nivel educativo", "text": "Diseño de actividades diferenciadas para Inicial y primaria, considerando la progresión de los aprendizajes, los niveles de complejidad y las competencias comunicativas del Currículo Nacional."}, {"title": "Diseño de estrategias de acompañamiento familiar", "text": "Diseño instruccional de talleres dirigidos a familias, estrategias de sensibilización y orientaciones pedagógicas para fortalecer su participación en el aprendizaje infantil y promover el uso significativo de la inteligencia artificial."}, {"title": "Prototipado y validación pedagógica", "text": "Diseño de prototipos de las interacciones educativas, revisión de las experiencias conversacionales y validación de la pertinencia pedagógica de las actividades y respuestas propuestas por el asistente virtual."}], "centry-class": [{"title": "Modelo educativo Centry 2.0", "text": "Creé el modelo educativo Centry 2.0, que organiza cada sesión semanal en seis momentos pedagógicos secuenciales: activación, contextualización, contenido técnico, conexión con el proyecto, síntesis y metacognición, y entregable y puente. Parte de un principio organizador claro (logro, evidencia y actividad) que garantiza coherencia entre lo que se enseña, lo que se practica y lo que se evalúa, con aprendizaje activo, continuidad entre sesiones y una duración total estimada de 90 a 100 minutos."}, {"title": "Flujo del Coach IA", "text": "Diseñé el flujo del Coach IA, el hilo conductor pedagógico del programa en los 7 días que separan cada clase. Su rol es específico y acotado: mantiene al alumno activo entre sesiones, apoya el avance del proyecto final y detecta señales de abandono antes de que ocurran, sin reemplazar nunca al docente."}, {"title": "Plantillas del curso base", "text": "Diseñé las plantillas del curso base, que guían al docente para definir el logro del curso, el perfil del alumno y los logros de aprendizaje por unidad y sesión, con fórmulas basadas en verbos de Bloom y evidencias de logro observables."}, {"title": "Programas y estructuras", "text": "Realicé el diseño instruccional de la plataforma: los Programs, los programas formativos base, las estructuras curriculares, los módulos y las secuencias didácticas, conectando cada sesión con el proyecto final del programa."}, {"title": "Actividades y evaluación", "text": "Diseñé actividades de aprendizaje, experiencias educativas digitales, rúbricas y criterios e indicadores de desempeño, articulando competencias, contenidos, actividades y evaluación, con recursos y orientaciones pedagógicas para el docente."}], "upn": [{"title": "Guía digital para docentes", "text": "Diseñé la guía web de referencia para docentes que acompañan tesis, con orientaciones prácticas para mejorar las asesorías, dar retroalimentación más específica y usar Copilot y otras herramientas digitales con criterio académico. Organicé el sitio en secciones de acceso rápido según la necesidad del docente, con tres pasos para empezar."}, {"title": "Asesoría a la clase y por equipos", "text": "Diseñé diez prácticas para la asesoría a la clase, desde conectar con el avance de investigación y verificar la comprensión hasta dar retroalimentación y cerrar con próximos pasos. Para la asesoría por equipos, diseñé una ruta de 20 minutos (comprender, focalizar, retroalimentar, aplicar y acordar) con ejemplos de frases, errores que conviene evitar y un caso práctico."}, {"title": "Inteligencia artificial con criterio académico", "text": "Diseñé la sección ROCEF + Copilot, que enseña a redactar instrucciones con los componentes Rol, Objetivo, Contexto, Evidencia y Formato e incluye un generador de instrucciones editable. Organicé además las herramientas de IA según la dificultad del estudiante, desde la delimitación del tema y la búsqueda de antecedentes hasta la redacción, las citas y el análisis de resultados, recordando que la IA apoya y no reemplaza el criterio docente."}, {"title": "Videos, tips y materiales", "text": "Elaboré videos y materiales de orientación pedagógica para docentes, junto con presentaciones, recursos de apoyo para Tesis I y Tesis II, tips generales y frases para llevar a la asesoría."}], "tiza": [{"title": "Materiales editables en PowerPoint y Google Slides", "text": "Diseñé y desarrollé materiales educativos editables en PowerPoint o Google Slides para educadores de Inicial y Primaria, pensados para que cada docente pueda adaptarlos a su grupo y a su contexto. Cuidé que fueran visuales, claros y didácticamente estructurados."}, {"title": "Juegos educativos", "text": "Diseñé juegos educativos que convierten el aprendizaje en una experiencia activa y lúdica para niñas y niños de Inicial y Primaria, y que los docentes pueden usar directamente en el aula."}, {"title": "Imprimibles y fichas", "text": "Diseñé materiales imprimibles, fichas y recursos de aprendizaje listos para usar en distintas experiencias de enseñanza."}, {"title": "Contenido, diseño visual y formatos", "text": "Organicé pedagógicamente los contenidos, diseñé visualmente la información educativa e integré criterios pedagógicos y visuales en cada material. Desarrollé recursos de apoyo para las actividades de aprendizaje y adapté los contenidos a diferentes formatos educativos."}]};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'Todos', view: null, lightbox: null };
+  }
+
+  componentDidMount() {
+    this.paused = false;
+    this.startLoop();
+  }
+
+  componentWillUnmount() {
+    this.stopped = true;
+    if (this._raf) cancelAnimationFrame(this._raf);
+  }
+
+  startLoop() {
+    if (this._raf || this.stopped) return;
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) return;
+    this.pos = 0;
+    this.holdUntil = 0;
+    const tick = () => {
+      try {
+        const el = document.getElementById('galeria');
+        if (el) {
+          const half = el.scrollWidth / 2;
+          if (this.paused || Date.now() < this.holdUntil) {
+            this.pos = el.scrollLeft;
+          } else {
+            this.pos += 0.7;
+            if (half > 0 && this.pos >= half) this.pos -= half;
+            el.scrollLeft = this.pos;
+          }
+        } else {
+          this.pos = 0;
+        }
+      } catch (e) {}
+      this._raf = requestAnimationFrame(tick);
+    };
+    this._raf = requestAnimationFrame(tick);
+  }
+
+  slide(dir) {
+    try {
+      const el = document.getElementById('galeria');
+      if (!el) return;
+      this.holdUntil = Date.now() + 900;
+      const half = el.scrollWidth / 2;
+      let target = el.scrollLeft + dir * el.clientWidth * 0.8;
+      if (target < 0) { el.scrollLeft += half; target += half; }
+      el.scrollTo({ left: target, behavior: 'smooth' });
+    } catch (e) {}
+  }
+
+  scrollToId(id) {
+    try {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else if (id === 'inicio') window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (e) {}
+  }
+
+  go(id) {
+    return () => this.setState({ view: null, lightbox: null }, () => this.scrollToId(id));
+  }
+
+  pickFilter(label) {
+    return () => this.setState({ filter: label, view: null, lightbox: null }, () => this.scrollToId('proyectos'));
+  }
+
+  decorate(p) {
+    const first = p.links[0];
+    return {
+      id: p.id, num: p.num, name: p.name, title: p.title, role: p.role, org: p.org, hasOrg: !!p.org,
+      kind: p.cover ? 'image' : p.kind, cover: p.cover || '', color: p.color, soft: p.soft, desc: p.desc, contrib: p.contrib, tags: p.tags,
+      short: p.short || (p.desc.length > 170 ? p.desc.slice(0, p.desc.lastIndexOf(' ', 170)) + '…' : p.desc),
+      coverLabel: p.cover ? p.name : 'Espacio para captura real · ' + p.name,
+      hasOwner: p.transferred !== false,
+      ownerLine: 'Producto de propiedad de ' + (p.owner || p.org || 'sus titulares'),
+      ownerNote: 'Este producto es propiedad de ' + (p.owner || p.org || 'sus titulares') + '. Los derechos fueron transferidos mediante un acuerdo firmado, por lo que no comparto los entregables completos ni material que permita reproducirlo. Esta página muestra únicamente el detalle de mi participación y capturas parciales, con fines de acreditación de experiencia profesional.',
+      hasLink: !!first, linkUrl: first ? first.url : '', linkLabel: first ? first.label : '',
+      open: () => this.setState({ view: p.id, lightbox: null }, () => { try { window.scrollTo(0, 0); } catch (e) {} }),
+      groups: (GROUPS[p.id] || []).map((g, i) => ({ n: '0' + (i + 1), title: g.title, text: g.text })),
+      highlights: p.highlights || [],
+      highlightsTitle: p.highlightsTitle || 'Aportes destacados',
+      evidLoop: [],
+      hasHighlights: !!(p.highlights && p.highlights.length),
+      evid: p.evid.map((x) => {
+        const o = typeof x === 'string' ? { label: x } : x;
+        return {
+          label: o.label,
+          aria: 'Ampliar evidencia: ' + o.label,
+          hasImg: !!o.img,
+          noImg: !o.img,
+          img: o.img || '',
+          hasVideo: !!o.video,
+          open: () => this.setState({ lightbox: { label: o.label, soft: p.soft, img: o.img || '', video: o.video || '' } })
+        };
+      })
+    };
+  }
+
+  renderVals() {
+    const { filter, view, lightbox } = this.state;
+    const props = this.props;
+    const accent = props.accent || '#5B47D6';
+    const all = PROJECTS.map((p) => this.decorate(p));
+    const filtered = filter === 'Todos' ? PROJECTS : PROJECTS.filter((p) => p.tags.indexOf(filter) !== -1);
+    const cards = filtered.map((p, i) => {
+      const d = this.decorate(p);
+      d.delay = (i * 0.06) + 's';
+      d.tagItems = p.tags.filter((t) => FILTERS.indexOf(t) !== -1).slice(0, 3).map((label) => {
+        const canFilter = FILTERS.indexOf(label) !== -1;
+        return { label, aria: 'Filtrar por ' + label, pick: canFilter ? this.pickFilter(label) : () => {} };
+      });
+      return d;
+    });
+
+    const mk = (label, key) => ({
+      label,
+      active: filter === key,
+      pick: this.pickFilter(key),
+      bg: filter === key ? '#4A3AA8' : '#ffffff',
+      fg: filter === key ? '#ffffff' : '#4A3AA8',
+      border: filter === key ? '#4A3AA8' : '#C4B8EA'
+    });
+    const filters = [mk('Todos', 'Todos')].concat(FILTERS.map((f) => mk(f, f)));
+
+    const cur = view ? all.find((x) => x.id === view) : null;
+    if (cur) {
+      cur.evidLoop = cur.evid.map((e) => Object.assign({}, e, { hid: 'false', tab: 0 }))
+        .concat(cur.evid.map((e) => Object.assign({}, e, { hid: 'true', tab: -1 })));
+    }
+    this.startLoop();
+
+    const email = (props.email !== undefined && props.email !== null && props.email !== '') ? props.email : 'keytlin13.01@gmail.com';
+    const linkedin = (props.linkedin !== undefined && props.linkedin !== null && props.linkedin !== '') ? props.linkedin : 'https://www.linkedin.com/in/keytgarcia/';
+    const contactDefs = [
+      { label: 'Correo electrónico', value: email, mk: (v) => 'mailto:' + v, placeholder: 'Agregar correo electrónico' },
+      { label: 'LinkedIn', value: linkedin, mk: (v) => v, placeholder: 'Agregar enlace de LinkedIn' }
+    ];
+    const contacts = contactDefs.map((c) => {
+      const v = (c.value || '').trim();
+      return { label: c.label, ready: !!v, empty: !v, href: v ? c.mk(v) : '', text: v, placeholder: c.placeholder };
+    });
+
+    const cvUrl = '';
+
+    return {
+      accent,
+      isHome: !cur,
+      isCase: !!cur,
+      cur: cur || { cover: '', color: '#5B47D6', soft: '#ECE7FF', contrib: [], tags: [], evid: [], kind: 'browser' },
+      filters,
+      cards,
+      shownCount: cards.length,
+      totalCount: PROJECTS.length,
+      filterActive: filter !== 'Todos',
+      clearFilter: this.pickFilter('Todos'),
+      specialties: SPECIALTIES,
+      contacts,
+      hasCv: !!cvUrl,
+      cvUrl,
+      nav: {
+        inicio: this.go('inicio'),
+        proyectos: this.go('proyectos'),
+        sobre: this.go('sobre'),
+        formacion: this.go('formacion'),
+        reconocimientos: this.go('reconocimientos'),
+        contacto: this.go('contacto')
+      },
+      backToProjects: this.go('proyectos'),
+      lightbox: lightbox ? { open: true, label: lightbox.label, soft: lightbox.soft, img: lightbox.img, video: lightbox.video || '', hasVideo: !!lightbox.video, hasImg: !!lightbox.img && !lightbox.video, noImg: !lightbox.img && !lightbox.video } : { open: false, label: '', soft: '#E6DEFA', img: '', video: '', hasVideo: false, hasImg: false, noImg: true },
+      galPrev: () => this.slide(-1),
+      galNext: () => this.slide(1),
+      galPause: () => { this.paused = true; },
+      galResume: () => { this.paused = false; },
+      galHold: () => { this.holdUntil = Date.now() + 3500; },
+      closeLightbox: () => this.setState({ lightbox: null })
+    };
+  }
+}
+</script>
+</body>
+</html>
